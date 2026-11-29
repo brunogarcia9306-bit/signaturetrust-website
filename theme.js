@@ -209,3 +209,71 @@ function toggleTheme() {
         init();
     }
 }());
+
+/* ============================================================
+   Analytics Events — GA4 generate_lead, click tracking, flood_check
+   ============================================================ */
+(function () {
+    /* 1 — generate_lead: wrap window.fetch for web3forms submissions.
+       Reads ONLY source/city/type from the JSON body; never name/phone/email.
+       Returns the original response object unchanged. */
+    var _origFetch = window.fetch;
+    window.fetch = function (url, opts) {
+        var urlStr = typeof url === 'string' ? url
+                   : (url && typeof url.url === 'string' ? url.url : '');
+        if (urlStr.indexOf('api.web3forms.com/submit') === -1) {
+            return _origFetch.apply(this, arguments);
+        }
+        var formSource = 'unknown', city = 'unknown', covType = 'unknown';
+        try {
+            var body = opts && opts.body;
+            if (typeof body === 'string') {
+                var p = JSON.parse(body);
+                formSource = String(p.source                     || 'unknown').slice(0, 50);
+                city       = String(p.city                       || 'unknown').slice(0, 50);
+                covType    = String(p.type || p.coverage_type    || 'unknown').slice(0, 50);
+            }
+        } catch (_) {}
+        return _origFetch.apply(this, arguments).then(function (res) {
+            res.clone().json().then(function (data) {
+                if (res.ok && data && data.success === true) {
+                    try {
+                        if (typeof window.gtag === 'function') {
+                            gtag('event', 'generate_lead', {
+                                form_source:   formSource,
+                                city:          city,
+                                coverage_type: covType
+                            });
+                        }
+                    } catch (_) {}
+                }
+            }).catch(function () {});
+            return res;
+        });
+    };
+
+    /* 2 — click events: WhatsApp, phone, email (delegated, capture phase) */
+    document.addEventListener('click', function (e) {
+        try {
+            var a = e.target.closest('a');
+            if (!a || !a.href) return;
+            var h = a.href;
+            var ev = null;
+            if (/wa\.me|whatsapp\.com|api\.whatsapp\.com/.test(h)) ev = 'whatsapp_click';
+            else if (h.indexOf('tel:')    === 0) ev = 'phone_click';
+            else if (h.indexOf('mailto:') === 0) ev = 'email_click';
+            if (ev && typeof window.gtag === 'function') {
+                gtag('event', ev, { link_location: location.pathname });
+            }
+        } catch (_) {}
+    }, true);
+
+    /* 3 — flood_check: listens for custom event dispatched by flood zone checker */
+    document.addEventListener('signatureFloodZone', function (e) {
+        try {
+            if (typeof window.gtag === 'function' && e.detail && e.detail.zone) {
+                gtag('event', 'flood_check', { flood_zone: e.detail.zone });
+            }
+        } catch (_) {}
+    });
+}());

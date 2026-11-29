@@ -736,6 +736,7 @@ function showFloodResult(zone,subType,matched,lang){
     var info=getZoneInfo(zone,subType,lang),es=lang==='es';
     document.getElementById('floodResult').innerHTML='<div class="result-zone-card"><div class="result-header"><span class="zone-badge '+info.riskClass+'">'+info.risk+'</span><div class="result-zone-name">Zone '+zone+'</div></div><div class="result-address">'+matched+'</div><div class="result-verdict '+info.verdictClass+'">'+info.verdict+'</div><p class="result-message">'+info.msg+'</p><div class="result-actions"><a href="tel:+12398502268" class="btn-primary">'+(es?'Llamar a Bruno — (239) 850-2268':'Call Bruno — (239) 850-2268')+'</a><a href="#quote" class="btn-ghost">'+(es?'Obtener Cotización':'Get a Quote')+'</a></div></div>';
     document.getElementById('floodResult').style.display='block';
+    try{document.dispatchEvent(new CustomEvent('signatureFloodZone',{detail:{zone:(zone||'').toUpperCase()}}));}catch(_){}
 }
 function showFloodError(msg){
     document.getElementById('floodResult').innerHTML='<div class="result-error">'+msg+'</div>';
