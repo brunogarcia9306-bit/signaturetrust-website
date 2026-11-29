@@ -808,6 +808,9 @@
         .agent-section-photo { max-width: 300px; }
     }
     @media (max-width: 900px) { #agent { padding: 72px 20px; } }
+    .ctx-link-es { display: none; }
+    html[lang="es"] .ctx-link-en { display: none; }
+    html[lang="es"] .ctx-link-es { display: block; }
     </style>
     <link rel="stylesheet" href="/theme.css">
     <script type="application/ld+json">
@@ -1089,6 +1092,8 @@
                 <span style="width:40px;height:1px;background:var(--gold);display:inline-block;"></span>
             </div>
             <p>Multiple carriers. Independent advice. Options that fit you.</p>
+            <p class="ctx-link-en" style="margin-top:.5em;font-family:var(--font-sans);font-size:14px;color:var(--white-muted)">See the <a href="/insurance-carriers-naples-fl" style="color:var(--gold)">carriers we work with</a> in Naples.</p>
+            <p class="ctx-link-es" style="margin-top:.5em;font-family:var(--font-sans);font-size:14px;color:var(--white-muted)">Conoce las <a href="/insurance-carriers-naples-fl" style="color:var(--gold)">aseguradoras con las que trabajamos</a> en Naples.</p>
         </div>
         <!-- Auto -->
         <div class="carriers-group reveal">
@@ -1863,7 +1868,7 @@
                     <h5>Company</h5>
                     <ul>
                         <li><a href="#why">About Bruno</a></li>
-                        <li><a href="#carriers">Our Carriers</a></li>
+                        <li><a href="/insurance-carriers-naples-fl">Our Carriers</a></li>
                         <li><a href="#testimonials">Reviews</a></li>
                         <li><a href="#contact">Free Quote</a></li>
                     </ul>

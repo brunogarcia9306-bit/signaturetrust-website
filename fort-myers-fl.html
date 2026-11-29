@@ -263,6 +263,9 @@
     .facebook-btn { position:fixed;bottom:168px;right:30px;z-index:90;width:56px;height:56px;background:#1877F2;border-radius:50%;display:none;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(24,119,242,.3);transition:transform .3s;text-decoration:none; }
     .facebook-btn:hover { transform:scale(1.1); }
     .facebook-btn svg { width:28px;height:28px;fill:white; }
+    .ctx-link-es { display: none; }
+    html[lang="es"] .ctx-link-en { display: none; }
+    html[lang="es"] .ctx-link-es { display: block; }
     </style>
     <link rel="stylesheet" href="/theme.css">
 </head>
@@ -485,6 +488,13 @@
         </div>
     </div>
 </section>
+
+<div style="position:relative;z-index:1;padding:0 clamp(20px,5vw,60px) 32px">
+    <div style="max-width:1200px;margin:0 auto">
+        <p class="ctx-link-en" style="font-family:var(--font-sans);font-size:14px;color:var(--white-muted);line-height:1.8">Also looking for health coverage? See <a href="/health-insurance-naples-fl" style="color:var(--gold)">health insurance options in Naples</a>.</p>
+        <p class="ctx-link-es" style="font-family:var(--font-sans);font-size:14px;color:var(--white-muted);line-height:1.8">¿También buscas cobertura médica? Mira <a href="/health-insurance-naples-fl" style="color:var(--gold)">opciones de seguro médico en Naples</a>.</p>
+    </div>
+</div>
 
 <section class="cta-strip">
     <h2 id="ctaTitle">Talk to Bruno.<br><em>Get a Real Answer.</em></h2>
